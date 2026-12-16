@@ -182,6 +182,7 @@
       font-family: var(--font-public-serif);
       font-size: 1.03125rem;
       line-height: 1.68;
+      text-wrap: pretty;
       color: var(--cl-text-secondary);
     }
 
@@ -277,10 +278,10 @@
 
     .entry-desc {
       font-family: var(--font-public-mono);
-      font-size: 12.5px;
+      font-size: 12px;
       line-height: 1.4;
       color: var(--cl-text-muted);
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
     }
 
     .entry-trailing {
@@ -426,15 +427,37 @@
         });
       }
 
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {}
+        }
+        const prevFocus = document.activeElement;
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;inset:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch {}
+        ta.remove();
+        if (prevFocus instanceof HTMLElement) prevFocus.focus();
+        return ok;
+      }
+
       if (copyBtn) {
         copyBtn.addEventListener('click', async () => {
           const email = copyBtn.dataset.email || '';
-          try {
-            await navigator.clipboard.writeText(email);
-            window.UIAssetsSnackbar?.show('已复制邮箱：' + email);
-          } catch {
-            window.UIAssetsSnackbar?.show('请手动复制邮箱：' + email);
-          }
+          const ok = await copyText(email);
+          window.UIAssetsSnackbar?.show(
+            ok ? '已复制邮箱：' + email : '请手动复制邮箱：' + email
+          );
         });
       }
     });
