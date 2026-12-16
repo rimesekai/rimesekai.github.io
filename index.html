@@ -86,11 +86,13 @@
 
     body {
       margin: 0;
+      width: 100%;
       min-height: 100svh;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       grid-template-rows: 1fr auto;
       place-items: center;
-      padding: clamp(18px, 4vw, 48px);
+      padding: clamp(14px, 4vw, 48px);
       background-color: var(--cl-bg-canvas);
       color: var(--cl-text-primary);
       font-family: var(--font-public-sans);
@@ -107,12 +109,15 @@
     main {
       width: 100%;
       max-width: 520px;
+      min-width: 0;
     }
 
     .cl-profile-card {
+      width: 100%;
+      min-width: 0;
       background-color: var(--cl-bg-elevated);
       border-radius: 20px;
-      padding: clamp(22px, 5vw, 36px);
+      padding: clamp(20px, 5vw, 36px);
       box-shadow: var(--ui-ring-composer);
     }
 
@@ -212,10 +217,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       width: 100%;
+      min-width: 0;
       min-height: 62px;
-      padding: 12px 16px;
+      padding: 12px 14px;
       border: 0;
       background: transparent;
       color: var(--cl-text-primary);
@@ -278,10 +284,10 @@
 
     .entry-desc {
       font-family: var(--font-public-mono);
-      font-size: 12px;
+      font-size: 11.5px;
       line-height: 1.4;
       color: var(--cl-text-muted);
-      overflow-wrap: break-word;
+      overflow-wrap: anywhere;
     }
 
     .entry-trailing {
@@ -313,6 +319,23 @@
       text-align: center;
     }
 
+    @media (max-width: 440px) {
+      .cl-profile-card {
+        padding: 20px 18px;
+      }
+      .cl-entry-item {
+        padding: 12px;
+        gap: 8px;
+      }
+      .entry-left {
+        gap: 10px;
+      }
+      .entry-icon-box {
+        width: 34px;
+        height: 34px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .cl-entry-item {
         transition: none;
@@ -341,7 +364,7 @@
       </div>
 
       <h1>Rimesekai</h1>
-      <p class="bio">你好，这里是 Rimesekai 的个人主页。</p>
+      <p class="bio">你好，这里是 Rimesekai 的个人主页(^ ^)</p>
 
       <h2 class="section-kicker">常用入口</h2>
       <ul class="cl-entry-list" role="list">
