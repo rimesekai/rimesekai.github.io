@@ -1,0 +1,34 @@
+/**
+ * UI Assets — Reduced Motion & Instant Paper Mode Reset (reduced-motion.css)
+ * 保障无障碍动效减敏及 E-Ink / Paper 模式零动画帧
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+
+  :root {
+    --md-sys-motion-spatial-fast-duration: 1ms;
+    --md-sys-motion-spatial-medium-duration: 1ms;
+    --md-sys-motion-spatial-slow-duration: 1ms;
+    --md-sys-motion-effect-fast-duration: 1ms;
+    --md-sys-motion-effect-medium-duration: 1ms;
+    --md-sys-motion-effect-slow-duration: 1ms;
+    --motion-droplet-duration: 1ms;
+  }
+
+  .u-morph-corners {
+    transition: none;
+  }
+}
+
+/* 供 E-Ink / Paper 或性能调试模式手动零帧切换 */
+:root[data-motion="none"] *,
+:root[data-motion="none"] *::before,
+:root[data-motion="none"] *::after {
+  transition-duration: 0s !important;
+  animation-duration: 0s !important;
+}

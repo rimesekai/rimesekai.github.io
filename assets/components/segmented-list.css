@@ -1,0 +1,107 @@
+/**
+ * Component: Segmented List (segmented-list.css)
+ * M3 Expressive 2px 间距分段列表（组内 4px 小圆角、首尾 20px 大圆角）
+ * 支持 data-list-style="md3e | matte | nordic | paper" 四大视觉人格无缝切换
+ */
+
+.ui-seg-list {
+  --sl-card: var(--mat-card, var(--md-sys-color-surface-container-high, #1e2024));
+  --sl-fg: var(--mat-fg, var(--md-sys-color-on-surface, #e3e5e8));
+  --sl-muted: var(--mat-fg-muted, var(--md-sys-color-on-surface-variant, #9aa0a6));
+  --sl-border: var(--mat-border, rgba(128, 128, 128, 0.22));
+  --sl-radius-outer: 20px;
+  --sl-radius-inner: 4px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-radius: var(--sl-radius-outer);
+  background: transparent;
+}
+
+.ui-seg-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  padding: 12px 18px;
+  border-radius: var(--sl-radius-inner);
+  background: var(--sl-card);
+  color: var(--sl-fg);
+  transition: background-color 15ms linear, border-radius var(--motion-spatial-fast, 417ms ease);
+}
+
+.ui-seg-item:first-child {
+  border-top-left-radius: var(--sl-radius-outer);
+  border-top-right-radius: var(--sl-radius-outer);
+}
+
+.ui-seg-item:last-child {
+  border-bottom-left-radius: var(--sl-radius-outer);
+  border-bottom-right-radius: var(--sl-radius-outer);
+}
+
+.ui-seg-item:only-child {
+  border-radius: var(--sl-radius-outer);
+}
+
+.ui-seg-item--interactive {
+  cursor: pointer;
+}
+
+.ui-seg-item--interactive:hover {
+  background: color-mix(in srgb, var(--sl-fg) 8%, var(--sl-card));
+}
+
+.ui-seg-item__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ui-seg-item__title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--sl-fg);
+}
+
+.ui-seg-item__desc {
+  font-size: 13px;
+  color: var(--sl-muted);
+}
+
+/* 风格变体：Matte (1px 发丝边整体卡片) */
+.ui-seg-list[data-list-style="matte"] {
+  gap: 0;
+  border-radius: 12px;
+  border: 1px solid var(--sl-border);
+  background: var(--sl-card);
+  overflow: hidden;
+}
+.ui-seg-list[data-list-style="matte"] .ui-seg-item {
+  min-height: 48px;
+  border-radius: 0;
+  background: transparent;
+  border-bottom: 1px solid var(--sl-border);
+}
+.ui-seg-list[data-list-style="matte"] .ui-seg-item:last-child {
+  border-bottom: 0;
+}
+
+/* 风格变体：Paper (E-Ink 方角实线框 + 虚线分隔) */
+.ui-seg-list[data-list-style="paper"] {
+  gap: 0;
+  border-radius: 2px;
+  border: 1px solid var(--sl-border);
+  background: var(--sl-card);
+}
+.ui-seg-list[data-list-style="paper"] .ui-seg-item {
+  border-radius: 0;
+  background: transparent;
+  border-bottom: 1px dashed var(--sl-border);
+}
+.ui-seg-list[data-list-style="paper"] .ui-seg-item:last-child {
+  border-bottom: 0;
+}

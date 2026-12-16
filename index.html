@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Rimesekai 的个人主页 — rim.loc.cc">
+  <title>Rimesekai — rim.loc.cc</title>
+  <link rel="stylesheet" href="assets/motion/springs.css">
+  <link rel="stylesheet" href="assets/components/segmented-list.css">
+  <link rel="stylesheet" href="assets/components/snackbar.css">
+  <link rel="stylesheet" href="assets/motion/reduced-motion.css">
+  <style>
+    @font-face {
+      font-family: "Roboto";
+      src: url("assets/fonts/roboto-variable.woff2") format("woff2");
+      font-weight: 100 900;
+      font-stretch: 75% 100%;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light dark;
+
+      /* Material 3 Expressive — Ocean (#00639B) Raw Light & Dark Tokens */
+      --m3-primary-light: #00649c;
+      --m3-primary-dark: #b8dbff;
+      --m3-primary-container-light: #8ac6ff;
+      --m3-primary-container-dark: #164873;
+      --m3-on-primary-container-light: #004066;
+      --m3-on-primary-container-dark: #d1e8ff;
+
+      --m3-secondary-container-light: #ffd8ec;
+      --m3-secondary-container-dark: #3e2534;
+      --m3-on-secondary-container-light: #6b465d;
+      --m3-on-secondary-container-dark: #f7c7e0;
+
+      --m3-tertiary-container-light: #d7e9ff;
+      --m3-tertiary-container-dark: #1a334d;
+      --m3-on-tertiary-container-light: #004066;
+      --m3-on-tertiary-container-dark: #b8dbff;
+
+      --m3-surface-light: #f8f9ff;
+      --m3-surface-dark: #060f1b;
+      --m3-surface-container-light: #e6eeff;
+      --m3-surface-container-dark: #0c1a2c;
+      --m3-surface-container-high-light: #dde9ff;
+      --m3-surface-container-high-dark: #102035;
+      --m3-surface-container-highest-light: #d4e3ff;
+      --m3-surface-container-highest-dark: #14263e;
+
+      --m3-on-surface-light: #183355;
+      --m3-on-surface-dark: #d9e6ff;
+      --m3-on-surface-variant-light: #476084;
+      --m3-on-surface-variant-dark: #9aacca;
+      --m3-outline-variant-light: #9ab3dc;
+      --m3-outline-variant-dark: #374962;
+
+      --m3-inverse-surface-light: #020f20;
+      --m3-inverse-surface-dark: #f8f9ff;
+      --m3-inverse-on-surface-light: #e6eeff;
+      --m3-inverse-on-surface-dark: #183355;
+      --m3-inverse-primary-light: #70bcff;
+      --m3-inverse-primary-dark: #00649c;
+
+      --m3-online-light: #1b7f56;
+      --m3-online-dark: #5dd8a4;
+
+      /* Light Mode Defaults (Fallback for browsers without light-dark()) */
+      --md-sys-color-primary: var(--m3-primary-light);
+      --md-sys-color-primary-container: var(--m3-primary-container-light);
+      --md-sys-color-on-primary-container: var(--m3-on-primary-container-light);
+      --md-sys-color-secondary-container: var(--m3-secondary-container-light);
+      --md-sys-color-on-secondary-container: var(--m3-on-secondary-container-light);
+      --md-sys-color-tertiary-container: var(--m3-tertiary-container-light);
+      --md-sys-color-on-tertiary-container: var(--m3-on-tertiary-container-light);
+      --md-sys-color-surface: var(--m3-surface-light);
+      --md-sys-color-surface-container: var(--m3-surface-container-light);
+      --md-sys-color-surface-container-high: var(--m3-surface-container-high-light);
+      --md-sys-color-surface-container-highest: var(--m3-surface-container-highest-light);
+      --md-sys-color-on-surface: var(--m3-on-surface-light);
+      --md-sys-color-on-surface-variant: var(--m3-on-surface-variant-light);
+      --md-sys-color-outline-variant: var(--m3-outline-variant-light);
+      --md-sys-color-inverse-surface: var(--m3-inverse-surface-light);
+      --md-sys-color-inverse-on-surface: var(--m3-inverse-on-surface-light);
+      --md-sys-color-inverse-primary: var(--m3-inverse-primary-light);
+      --status-online: var(--m3-online-light);
+
+      --md-sys-typescale-font-family: "Roboto", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      --md-sys-typescale-font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --md-sys-elevation-level2: 0 1px 2px rgba(0, 0, 0, 0.14), 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --md-sys-color-primary: var(--m3-primary-dark);
+        --md-sys-color-primary-container: var(--m3-primary-container-dark);
+        --md-sys-color-on-primary-container: var(--m3-on-primary-container-dark);
+        --md-sys-color-secondary-container: var(--m3-secondary-container-dark);
+        --md-sys-color-on-secondary-container: var(--m3-on-secondary-container-dark);
+        --md-sys-color-tertiary-container: var(--m3-tertiary-container-dark);
+        --md-sys-color-on-tertiary-container: var(--m3-on-tertiary-container-dark);
+        --md-sys-color-surface: var(--m3-surface-dark);
+        --md-sys-color-surface-container: var(--m3-surface-container-dark);
+        --md-sys-color-surface-container-high: var(--m3-surface-container-high-dark);
+        --md-sys-color-surface-container-highest: var(--m3-surface-container-highest-dark);
+        --md-sys-color-on-surface: var(--m3-on-surface-dark);
+        --md-sys-color-on-surface-variant: var(--m3-on-surface-variant-dark);
+        --md-sys-color-outline-variant: var(--m3-outline-variant-dark);
+        --md-sys-color-inverse-surface: var(--m3-inverse-surface-dark);
+        --md-sys-color-inverse-on-surface: var(--m3-inverse-on-surface-dark);
+        --md-sys-color-inverse-primary: var(--m3-inverse-primary-dark);
+        --status-online: var(--m3-online-dark);
+        --md-sys-elevation-level2: 0 2px 6px rgba(0, 0, 0, 0.45), 0 12px 32px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --md-sys-color-primary: light-dark(var(--m3-primary-light), var(--m3-primary-dark));
+        --md-sys-color-primary-container: light-dark(var(--m3-primary-container-light), var(--m3-primary-container-dark));
+        --md-sys-color-on-primary-container: light-dark(var(--m3-on-primary-container-light), var(--m3-on-primary-container-dark));
+        --md-sys-color-secondary-container: light-dark(var(--m3-secondary-container-light), var(--m3-secondary-container-dark));
+        --md-sys-color-on-secondary-container: light-dark(var(--m3-on-secondary-container-light), var(--m3-on-secondary-container-dark));
+        --md-sys-color-tertiary-container: light-dark(var(--m3-tertiary-container-light), var(--m3-tertiary-container-dark));
+        --md-sys-color-on-tertiary-container: light-dark(var(--m3-on-tertiary-container-light), var(--m3-on-tertiary-container-dark));
+        --md-sys-color-surface: light-dark(var(--m3-surface-light), var(--m3-surface-dark));
+        --md-sys-color-surface-container: light-dark(var(--m3-surface-container-light), var(--m3-surface-container-dark));
+        --md-sys-color-surface-container-high: light-dark(var(--m3-surface-container-high-light), var(--m3-surface-container-high-dark));
+        --md-sys-color-surface-container-highest: light-dark(var(--m3-surface-container-highest-light), var(--m3-surface-container-highest-dark));
+        --md-sys-color-on-surface: light-dark(var(--m3-on-surface-light), var(--m3-on-surface-dark));
+        --md-sys-color-on-surface-variant: light-dark(var(--m3-on-surface-variant-light), var(--m3-on-surface-variant-dark));
+        --md-sys-color-outline-variant: light-dark(var(--m3-outline-variant-light), var(--m3-outline-variant-dark));
+        --md-sys-color-inverse-surface: light-dark(var(--m3-inverse-surface-light), var(--m3-inverse-surface-dark));
+        --md-sys-color-inverse-on-surface: light-dark(var(--m3-inverse-on-surface-light), var(--m3-inverse-on-surface-dark));
+        --md-sys-color-inverse-primary: light-dark(var(--m3-inverse-primary-light), var(--m3-inverse-primary-dark));
+        --status-online: light-dark(var(--m3-online-light), var(--m3-online-dark));
+      }
+    }
+
+    :root {
+      --mat-card: var(--md-sys-color-surface-container-high);
+      --mat-fg: var(--md-sys-color-on-surface);
+      --mat-fg-muted: var(--md-sys-color-on-surface-variant);
+      --mat-border: var(--md-sys-color-outline-variant);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      accent-color: var(--md-sys-color-primary);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      place-items: center;
+      padding: clamp(20px, 4vw, 48px);
+      background-color: var(--md-sys-color-surface-container);
+      color: var(--md-sys-color-on-surface);
+      font-family: var(--md-sys-typescale-font-family);
+      line-height: 1.6;
+    }
+
+    main {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .m3-profile-card {
+      background-color: var(--md-sys-color-surface);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
+      border-radius: 28px;
+      padding: clamp(24px, 5vw, 36px);
+      box-shadow: var(--md-sys-elevation-level2);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .avatar-frame {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      padding: 3px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+      flex-shrink: 0;
+    }
+
+    .avatar-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 17px;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-high);
+      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+      font-family: var(--md-sys-typescale-font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--status-online);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.9rem, 4vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .bio {
+      margin: 0 0 28px;
+      font-size: 1rem;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .section-label {
+      margin: 0 0 10px;
+      padding-left: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--md-sys-color-primary);
+    }
+
+    .ui-seg-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .ui-seg-list > li {
+      display: contents;
+    }
+
+    .ui-seg-item {
+      width: 100%;
+      border: 0;
+      text-decoration: none;
+      text-align: left;
+      font: inherit;
+    }
+
+    .ui-seg-list > li:not(:first-child) > .ui-seg-item {
+      border-top-left-radius: var(--sl-radius-inner);
+      border-top-right-radius: var(--sl-radius-inner);
+    }
+
+    .ui-seg-list > li:not(:last-child) > .ui-seg-item {
+      border-bottom-left-radius: var(--sl-radius-inner);
+      border-bottom-right-radius: var(--sl-radius-inner);
+    }
+
+    .ui-seg-list > li > .ui-seg-item--interactive:active {
+      border-radius: 12px;
+    }
+
+    :where(a:any-link, button):focus-visible {
+      outline: 3px solid var(--md-sys-color-primary);
+      outline-offset: 2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .entry-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .entry-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .entry-badge--primary {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+    }
+
+    .entry-badge--secondary {
+      background-color: var(--md-sys-color-secondary-container);
+      color: var(--md-sys-color-on-secondary-container);
+    }
+
+    .entry-badge--tertiary {
+      background-color: var(--md-sys-color-tertiary-container);
+      color: var(--md-sys-color-on-tertiary-container);
+    }
+
+    .entry-badge svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .entry-trailing {
+      flex-shrink: 0;
+      font-family: var(--md-sys-typescale-font-mono);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .entry-pill {
+      padding: 4px 10px;
+      border-radius: 12px;
+      background-color: var(--md-sys-color-surface-container-highest);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    footer {
+      margin-top: 20px;
+      font-family: var(--md-sys-typescale-font-mono);
+      font-size: 12px;
+      color: var(--md-sys-color-on-surface-variant);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="m3-profile-card">
+      <div class="card-header">
+        <div class="avatar-frame">
+          <img
+            class="avatar-img"
+            src="avatar.png"
+            alt="Rimesekai 头像"
+            width="66"
+            height="66"
+            fetchpriority="high"
+          >
+        </div>
+        <div class="status-chip">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>rim.loc.cc</span>
+        </div>
+      </div>
+
+      <h1>Rimesekai</h1>
+      <p class="bio">你好，这里是 Rimesekai 的个人主页。</p>
+
+      <h2 class="section-label">常用入口</h2>
+      <ul class="ui-seg-list" role="list">
+        <li>
+          <a
+            class="ui-seg-item ui-seg-item--interactive"
+            data-ripple
+            href="https://github.com/rimesekai"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="entry-left">
+              <span class="entry-badge entry-badge--primary" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                </svg>
+              </span>
+              <span class="ui-seg-item__meta">
+                <span class="ui-seg-item__title">GitHub</span>
+                <span class="ui-seg-item__desc">github.com/rimesekai</span>
+              </span>
+            </span>
+            <span class="entry-trailing">@rimesekai ↗</span>
+          </a>
+        </li>
+
+        <li>
+          <button type="button" class="ui-seg-item ui-seg-item--interactive" id="blog-soon-btn" data-ripple>
+            <span class="entry-left">
+              <span class="entry-badge entry-badge--secondary" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                </svg>
+              </span>
+              <span class="ui-seg-item__meta">
+                <span class="ui-seg-item__title">个人笔记 / 博客</span>
+                <span class="ui-seg-item__desc">文章与技术记录</span>
+              </span>
+            </span>
+            <span class="entry-pill">筹备中</span>
+          </button>
+        </li>
+
+        <li>
+          <button
+            type="button"
+            class="ui-seg-item ui-seg-item--interactive"
+            id="copy-email-btn"
+            data-ripple
+            data-email="rimesekai@gmail.com"
+          >
+            <span class="entry-left">
+              <span class="entry-badge entry-badge--tertiary" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                </svg>
+              </span>
+              <span class="ui-seg-item__meta">
+                <span class="ui-seg-item__title">复制联系邮箱</span>
+                <span class="ui-seg-item__desc">rimesekai@gmail.com</span>
+              </span>
+            </span>
+            <span class="entry-trailing">复制</span>
+          </button>
+        </li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    &copy; 2026 Rimesekai &middot; rim.loc.cc
+  </footer>
+
+  <script src="assets/motion/ripple.js" defer></script>
+  <script src="assets/components/snackbar.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const copyBtn = document.getElementById('copy-email-btn');
+      const blogBtn = document.getElementById('blog-soon-btn');
+
+      if (blogBtn) {
+        blogBtn.addEventListener('click', () => {
+          window.UIAssetsSnackbar?.show('个人笔记 / 博客正在筹备中');
+        });
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const email = copyBtn.dataset.email || '';
+          try {
+            await navigator.clipboard.writeText(email);
+            window.UIAssetsSnackbar?.show('已复制邮箱：' + email);
+          } catch {
+            window.UIAssetsSnackbar?.show('请手动复制邮箱：' + email);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
