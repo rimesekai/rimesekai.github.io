@@ -1,0 +1,54 @@
+/**
+ * UI Assets — Anthropic & Claude Warm Parchment / Warm Charcoal Palette (claude-warm.css)
+ */
+:root {
+  color-scheme: light dark;
+  --anthropic-ivory-light: #FAF9F5;
+  --anthropic-pampas: #F5F4ED;
+  --anthropic-ivory-medium: #F0EEE6;
+  --anthropic-ivory-dark: #E8E6DC;
+  --anthropic-oat: #E3DACC;
+  --anthropic-cloud-light: #D1CFC5;
+  --anthropic-cloud-medium: #B0AEA5;
+  --anthropic-cloud-dark: #87867F;
+  --anthropic-stone: #73726C;
+  --anthropic-slate-light: #5E5D59;
+  --anthropic-slate-medium: #3D3D3A;
+  --anthropic-charcoal-elevated: #30302E;
+  --anthropic-charcoal-canvas: #262624;
+  --anthropic-charcoal-deep: #1F1E1D;
+  --anthropic-charcoal-code: #181715;
+  --anthropic-slate-dark: #141413;
+  --anthropic-clay: #D97757;
+  --anthropic-terracotta: #C6613F;
+  --anthropic-terracotta-hover: #B25333;
+  --anthropic-book-cloth: #CC785C;
+  --anthropic-kraft: #D4A27F;
+  --anthropic-manilla: #EBDBBC;
+  --anthropic-olive: #788C5D;
+  --anthropic-sky: #6A9BCC;
+  --anthropic-fig: #C46686;
+  --anthropic-amber: #C98A2E;
+  --anthropic-rust: #B53D3D;
+  --cl-tile-oat: light-dark(#E3DACC, #35322C);
+  --cl-tile-cactus: light-dark(#BCD1CA, #293631);
+  --cl-tile-coral: light-dark(#EBCECE, #3D2B2B);
+  --cl-tile-heather: light-dark(#CBCADB, #302F3B);
+  --cl-tile-sky: light-dark(#C8D9EA, #253340);
+  --cl-tile-manilla: light-dark(#EBDBBC, #3B3426);
+  --cl-bg-canvas: light-dark(#FAF9F5, #262624);
+  --cl-bg-sidebar: light-dark(#F5F4ED, #1F1E1D);
+  --cl-bg-elevated: light-dark(#FFFFFF, #30302E);
+  --cl-bg-subtle: light-dark(#F0EEE6, #2C2C29);
+  --cl-bg-muted: light-dark(#E8E6DC, #393936);
+  --cl-bg-user-bubble: light-dark(#F0EEE6, #141413);
+  --cl-text-primary: light-dark(#141413, #FAF9F5);
+  --cl-text-secondary: light-dark(#3D3D3A, #D6D4CC);
+  --cl-text-muted: light-dark(#5E5D59, #A8A69E);
+  --cl-text-subtle: light-dark(#73726C, #8A8881);
+  --cl-border-subtle: light-dark(rgba(31, 30, 29, 0.08), rgba(250, 249, 245, 0.08));
+  --cl-border-default: light-dark(rgba(31, 30, 29, 0.15), rgba(250, 249, 245, 0.15));
+  --cl-accent: light-dark(#C6613F, #D97757);
+  --cl-accent-hover: light-dark(#B25333, #E38A6C);
+  --cl-on-accent: light-dark(#FAF9F5, #141413);
+}

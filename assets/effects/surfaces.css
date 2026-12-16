@@ -1,0 +1,99 @@
+/**
+ * UI Assets — Surfaces, Elevations, Hairlines & Ring-Shadows (surfaces.css)
+ *
+ * 汇总全仓三大流派的表面层次与边框工具类，可独立引入任意项目：
+ *  1. M3 Elevation Levels 0–5 & State Layers (8% hover / 10% press / 16% drag)
+ *  2. FlClash 4-Level Borderless Surfaces (page -> card -> block -> inset) & Multi-Layer Shadows (e1/e2)
+ *  3. Anthropic / Claude 1px Warm Hairlines & Ring-Shadow Precision Borders
+ *  4. 现代滚动条精简样式 + WebKit 回退
+ */
+
+:root {
+  /* M3 Elevation Shadows */
+  --ui-elev-0: none;
+  --ui-elev-1: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --ui-elev-2: 0px 1px 2px rgba(0, 0, 0, 0.3), 0px 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --ui-elev-3: 0px 1px 3px rgba(0, 0, 0, 0.3), 0px 4px 8px 3px rgba(0, 0, 0, 0.15);
+  --ui-elev-4: 0px 2px 3px rgba(0, 0, 0, 0.3), 0px 6px 10px 4px rgba(0, 0, 0, 0.15);
+  --ui-elev-5: 0px 4px 4px rgba(0, 0, 0, 0.3), 0px 8px 12px 6px rgba(0, 0, 0, 0.15);
+
+  /* FlClash Multi-Layer Ambient Shadows */
+  --ui-shadow-e1-light:
+    0 0.5px 1px rgba(0, 0, 0, 0.05),
+    0 2px 6px rgba(0, 0, 0, 0.04),
+    0 12px 32px -6px rgba(0, 0, 0, 0.09);
+  --ui-shadow-e1-dark:
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 10px 28px -6px rgba(0, 0, 0, 0.55);
+
+  --ui-shadow-e2-light:
+    0 1px 3px rgba(0, 0, 0, 0.06),
+    0 10px 24px rgba(0, 0, 0, 0.08),
+    0 32px 64px -12px rgba(0, 0, 0, 0.22);
+  --ui-shadow-e2-dark:
+    0 2px 6px rgba(0, 0, 0, 0.5),
+    0 32px 64px -12px rgba(0, 0, 0, 0.7);
+
+  /* Claude Ring-Shadow Borders (无厚重投影的精密编辑感边界) */
+  --ui-ring-stroke: rgba(31, 30, 29, 0.08);
+  --ui-ring-stroke-strong: rgba(31, 30, 29, 0.12);
+  --ui-ring-shadow: rgba(20, 20, 19, 0.04);
+  --ui-ring-card: 0 0 0 1px var(--ui-ring-stroke), 0 1px 2px var(--ui-ring-shadow);
+  --ui-ring-composer: 0 0 0 1px var(--ui-ring-stroke-strong), 0 4px 18px -4px rgba(20, 20, 19, 0.07);
+  --ui-ring-float: 0 0 0 1px var(--ui-ring-stroke-strong), 0 14px 36px -10px rgba(20, 20, 19, 0.16);
+
+  /* 通用发丝边框与状态叠加 */
+  --ui-hairline: rgba(128, 128, 128, 0.16);
+  --ui-hairline-strong: rgba(128, 128, 128, 0.28);
+  --ui-state-hover: color-mix(in srgb, currentColor 8%, transparent);
+  --ui-state-press: color-mix(in srgb, currentColor 10%, transparent);
+
+  @supports (color: light-dark(white, black)) {
+    --ui-hairline: light-dark(rgba(31, 30, 29, 0.09), rgba(250, 249, 245, 0.09));
+    --ui-hairline-strong: light-dark(rgba(31, 30, 29, 0.18), rgba(250, 249, 245, 0.18));
+    --ui-ring-stroke: light-dark(rgba(31, 30, 29, 0.08), rgba(250, 249, 245, 0.08));
+    --ui-ring-stroke-strong: light-dark(rgba(31, 30, 29, 0.12), rgba(250, 249, 245, 0.14));
+    --ui-ring-shadow: light-dark(rgba(20, 20, 19, 0.04), rgba(0, 0, 0, 0.35));
+  }
+}
+
+.ui-surface-elev-1 { box-shadow: var(--ui-elev-1); }
+.ui-surface-elev-2 { box-shadow: var(--ui-elev-2); }
+.ui-surface-elev-3 { box-shadow: var(--ui-elev-3); }
+.ui-surface-soft-e1 { box-shadow: var(--ui-shadow-e1-light); }
+.ui-surface-soft-e2 { box-shadow: var(--ui-shadow-e2-light); }
+.ui-surface-ring { box-shadow: var(--ui-ring-card); }
+.ui-surface-composer { box-shadow: var(--ui-ring-composer); }
+.ui-hairline-box { border: 1px solid var(--ui-hairline); }
+.ui-hairline-divider { height: 1px; border: 0; background: var(--ui-hairline); }
+
+/* 交互表面 Ink State Layer（只上墨水不缩放，对标 FlClash / M3 State Layer） */
+.ui-press-ink {
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+.ui-press-ink:hover {
+  background-image: linear-gradient(var(--ui-state-hover) 0 0);
+}
+.ui-press-ink:active {
+  background-image: linear-gradient(var(--ui-state-press) 0 0);
+}
+
+/* 现代细窄滚动条 */
+.ui-thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, currentColor 22%, transparent) transparent;
+}
+
+@supports not (scrollbar-color: auto) {
+  .ui-thin-scroll::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  .ui-thin-scroll::-webkit-scrollbar-thumb {
+    background: rgba(128, 128, 128, 0.28);
+    border-radius: 9999px;
+  }
+  .ui-thin-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}

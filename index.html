@@ -6,144 +6,73 @@
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Rimesekai 的个人主页 — rim.loc.cc">
   <title>Rimesekai — rim.loc.cc</title>
-  <link rel="stylesheet" href="assets/motion/springs.css">
-  <link rel="stylesheet" href="assets/components/segmented-list.css">
+  <link rel="stylesheet" href="assets/palettes/claude-warm.css">
+  <link rel="stylesheet" href="assets/effects/surfaces.css">
   <link rel="stylesheet" href="assets/components/snackbar.css">
   <link rel="stylesheet" href="assets/motion/reduced-motion.css">
   <style>
-    @font-face {
-      font-family: "Roboto";
-      src: url("assets/fonts/roboto-variable.woff2") format("woff2");
-      font-weight: 100 900;
-      font-stretch: 75% 100%;
-      font-style: normal;
-      font-display: swap;
-    }
-
     :root {
       color-scheme: light dark;
 
-      /* Material 3 Expressive — Ocean (#00639B) Raw Light & Dark Tokens */
-      --m3-primary-light: #00649c;
-      --m3-primary-dark: #b8dbff;
-      --m3-primary-container-light: #8ac6ff;
-      --m3-primary-container-dark: #164873;
-      --m3-on-primary-container-light: #004066;
-      --m3-on-primary-container-dark: #d1e8ff;
+      /* Public Open-Source Web Alternative Stack (from ui-resources fonts-bridge.css) */
+      --font-public-sans: "Plus Jakarta Sans", "Inter", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      --font-public-serif: "Newsreader", "Lora", "Source Han Serif SC", "Noto Serif SC", "Songti SC", Georgia, serif;
+      --font-public-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Consolas, monospace;
 
-      --m3-secondary-container-light: #ffd8ec;
-      --m3-secondary-container-dark: #3e2534;
-      --m3-on-secondary-container-light: #6b465d;
-      --m3-on-secondary-container-dark: #f7c7e0;
+      --cl-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
-      --m3-tertiary-container-light: #d7e9ff;
-      --m3-tertiary-container-dark: #1a334d;
-      --m3-on-tertiary-container-light: #004066;
-      --m3-on-tertiary-container-dark: #b8dbff;
+      /* Fallbacks for browsers without light-dark() */
+      --cl-bg-canvas: #FAF9F5;
+      --cl-bg-sidebar: #F5F4ED;
+      --cl-bg-elevated: #FFFFFF;
+      --cl-bg-subtle: #F0EEE6;
+      --cl-text-primary: #141413;
+      --cl-text-secondary: #3D3D3A;
+      --cl-text-muted: #5E5D59;
+      --cl-border-subtle: rgba(31, 30, 29, 0.08);
+      --cl-border-default: rgba(31, 30, 29, 0.15);
+      --cl-accent: #C6613F;
+      --cl-status-dot: #5E7A45;
+      --cl-row-hover: rgba(31, 30, 29, 0.045);
 
-      --m3-surface-light: #f8f9ff;
-      --m3-surface-dark: #060f1b;
-      --m3-surface-container-light: #e6eeff;
-      --m3-surface-container-dark: #0c1a2c;
-      --m3-surface-container-high-light: #dde9ff;
-      --m3-surface-container-high-dark: #102035;
-      --m3-surface-container-highest-light: #d4e3ff;
-      --m3-surface-container-highest-dark: #14263e;
-
-      --m3-on-surface-light: #183355;
-      --m3-on-surface-dark: #d9e6ff;
-      --m3-on-surface-variant-light: #476084;
-      --m3-on-surface-variant-dark: #9aacca;
-      --m3-outline-variant-light: #9ab3dc;
-      --m3-outline-variant-dark: #374962;
-
-      --m3-inverse-surface-light: #020f20;
-      --m3-inverse-surface-dark: #f8f9ff;
-      --m3-inverse-on-surface-light: #e6eeff;
-      --m3-inverse-on-surface-dark: #183355;
-      --m3-inverse-primary-light: #70bcff;
-      --m3-inverse-primary-dark: #00649c;
-
-      --m3-online-light: #1b7f56;
-      --m3-online-dark: #5dd8a4;
-
-      /* Light Mode Defaults (Fallback for browsers without light-dark()) */
-      --md-sys-color-primary: var(--m3-primary-light);
-      --md-sys-color-primary-container: var(--m3-primary-container-light);
-      --md-sys-color-on-primary-container: var(--m3-on-primary-container-light);
-      --md-sys-color-secondary-container: var(--m3-secondary-container-light);
-      --md-sys-color-on-secondary-container: var(--m3-on-secondary-container-light);
-      --md-sys-color-tertiary-container: var(--m3-tertiary-container-light);
-      --md-sys-color-on-tertiary-container: var(--m3-on-tertiary-container-light);
-      --md-sys-color-surface: var(--m3-surface-light);
-      --md-sys-color-surface-container: var(--m3-surface-container-light);
-      --md-sys-color-surface-container-high: var(--m3-surface-container-high-light);
-      --md-sys-color-surface-container-highest: var(--m3-surface-container-highest-light);
-      --md-sys-color-on-surface: var(--m3-on-surface-light);
-      --md-sys-color-on-surface-variant: var(--m3-on-surface-variant-light);
-      --md-sys-color-outline-variant: var(--m3-outline-variant-light);
-      --md-sys-color-inverse-surface: var(--m3-inverse-surface-light);
-      --md-sys-color-inverse-on-surface: var(--m3-inverse-on-surface-light);
-      --md-sys-color-inverse-primary: var(--m3-inverse-primary-light);
-      --status-online: var(--m3-online-light);
-
-      --md-sys-typescale-font-family: "Roboto", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
-      --md-sys-typescale-font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
-      --md-sys-elevation-level2: 0 1px 2px rgba(0, 0, 0, 0.14), 0 6px 20px rgba(0, 0, 0, 0.08);
+      /* Bridge to snackbar.css */
+      --md-sys-color-inverse-surface: var(--cl-text-primary);
+      --md-sys-color-inverse-on-surface: var(--cl-bg-elevated);
+      --md-sys-color-inverse-primary: var(--cl-accent);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --md-sys-color-primary: var(--m3-primary-dark);
-        --md-sys-color-primary-container: var(--m3-primary-container-dark);
-        --md-sys-color-on-primary-container: var(--m3-on-primary-container-dark);
-        --md-sys-color-secondary-container: var(--m3-secondary-container-dark);
-        --md-sys-color-on-secondary-container: var(--m3-on-secondary-container-dark);
-        --md-sys-color-tertiary-container: var(--m3-tertiary-container-dark);
-        --md-sys-color-on-tertiary-container: var(--m3-on-tertiary-container-dark);
-        --md-sys-color-surface: var(--m3-surface-dark);
-        --md-sys-color-surface-container: var(--m3-surface-container-dark);
-        --md-sys-color-surface-container-high: var(--m3-surface-container-high-dark);
-        --md-sys-color-surface-container-highest: var(--m3-surface-container-highest-dark);
-        --md-sys-color-on-surface: var(--m3-on-surface-dark);
-        --md-sys-color-on-surface-variant: var(--m3-on-surface-variant-dark);
-        --md-sys-color-outline-variant: var(--m3-outline-variant-dark);
-        --md-sys-color-inverse-surface: var(--m3-inverse-surface-dark);
-        --md-sys-color-inverse-on-surface: var(--m3-inverse-on-surface-dark);
-        --md-sys-color-inverse-primary: var(--m3-inverse-primary-dark);
-        --status-online: var(--m3-online-dark);
-        --md-sys-elevation-level2: 0 2px 6px rgba(0, 0, 0, 0.45), 0 12px 32px rgba(0, 0, 0, 0.35);
+        --cl-bg-canvas: #262624;
+        --cl-bg-sidebar: #1F1E1D;
+        --cl-bg-elevated: #30302E;
+        --cl-bg-subtle: #2C2C29;
+        --cl-text-primary: #FAF9F5;
+        --cl-text-secondary: #D6D4CC;
+        --cl-text-muted: #A8A69E;
+        --cl-border-subtle: rgba(250, 249, 245, 0.08);
+        --cl-border-default: rgba(250, 249, 245, 0.14);
+        --cl-accent: #D97757;
+        --cl-status-dot: #8FA876;
+        --cl-row-hover: rgba(250, 249, 245, 0.055);
       }
     }
 
     @supports (color: light-dark(white, black)) {
       :root {
-        --md-sys-color-primary: light-dark(var(--m3-primary-light), var(--m3-primary-dark));
-        --md-sys-color-primary-container: light-dark(var(--m3-primary-container-light), var(--m3-primary-container-dark));
-        --md-sys-color-on-primary-container: light-dark(var(--m3-on-primary-container-light), var(--m3-on-primary-container-dark));
-        --md-sys-color-secondary-container: light-dark(var(--m3-secondary-container-light), var(--m3-secondary-container-dark));
-        --md-sys-color-on-secondary-container: light-dark(var(--m3-on-secondary-container-light), var(--m3-on-secondary-container-dark));
-        --md-sys-color-tertiary-container: light-dark(var(--m3-tertiary-container-light), var(--m3-tertiary-container-dark));
-        --md-sys-color-on-tertiary-container: light-dark(var(--m3-on-tertiary-container-light), var(--m3-on-tertiary-container-dark));
-        --md-sys-color-surface: light-dark(var(--m3-surface-light), var(--m3-surface-dark));
-        --md-sys-color-surface-container: light-dark(var(--m3-surface-container-light), var(--m3-surface-container-dark));
-        --md-sys-color-surface-container-high: light-dark(var(--m3-surface-container-high-light), var(--m3-surface-container-high-dark));
-        --md-sys-color-surface-container-highest: light-dark(var(--m3-surface-container-highest-light), var(--m3-surface-container-highest-dark));
-        --md-sys-color-on-surface: light-dark(var(--m3-on-surface-light), var(--m3-on-surface-dark));
-        --md-sys-color-on-surface-variant: light-dark(var(--m3-on-surface-variant-light), var(--m3-on-surface-variant-dark));
-        --md-sys-color-outline-variant: light-dark(var(--m3-outline-variant-light), var(--m3-outline-variant-dark));
-        --md-sys-color-inverse-surface: light-dark(var(--m3-inverse-surface-light), var(--m3-inverse-surface-dark));
-        --md-sys-color-inverse-on-surface: light-dark(var(--m3-inverse-on-surface-light), var(--m3-inverse-on-surface-dark));
-        --md-sys-color-inverse-primary: light-dark(var(--m3-inverse-primary-light), var(--m3-inverse-primary-dark));
-        --status-online: light-dark(var(--m3-online-light), var(--m3-online-dark));
+        --cl-bg-canvas: light-dark(#FAF9F5, #262624);
+        --cl-bg-sidebar: light-dark(#F5F4ED, #1F1E1D);
+        --cl-bg-elevated: light-dark(#FFFFFF, #30302E);
+        --cl-bg-subtle: light-dark(#F0EEE6, #2C2C29);
+        --cl-text-primary: light-dark(#141413, #FAF9F5);
+        --cl-text-secondary: light-dark(#3D3D3A, #D6D4CC);
+        --cl-text-muted: light-dark(#5E5D59, #A8A69E);
+        --cl-border-subtle: light-dark(rgba(31, 30, 29, 0.08), rgba(250, 249, 245, 0.08));
+        --cl-border-default: light-dark(rgba(31, 30, 29, 0.15), rgba(250, 249, 245, 0.14));
+        --cl-accent: light-dark(#C6613F, #D97757);
+        --cl-status-dot: light-dark(#5E7A45, #8FA876);
+        --cl-row-hover: light-dark(rgba(31, 30, 29, 0.045), rgba(250, 249, 245, 0.055));
       }
-    }
-
-    :root {
-      --mat-card: var(--md-sys-color-surface-container-high);
-      --mat-fg: var(--md-sys-color-on-surface);
-      --mat-fg-muted: var(--md-sys-color-on-surface-variant);
-      --mat-border: var(--md-sys-color-outline-variant);
     }
 
     *, *::before, *::after {
@@ -151,7 +80,7 @@
     }
 
     html {
-      accent-color: var(--md-sys-color-primary);
+      accent-color: var(--cl-accent);
       -webkit-text-size-adjust: 100%;
     }
 
@@ -161,11 +90,18 @@
       display: grid;
       grid-template-rows: 1fr auto;
       place-items: center;
-      padding: clamp(20px, 4vw, 48px);
-      background-color: var(--md-sys-color-surface-container);
-      color: var(--md-sys-color-on-surface);
-      font-family: var(--md-sys-typescale-font-family);
+      padding: clamp(18px, 4vw, 48px);
+      background-color: var(--cl-bg-canvas);
+      color: var(--cl-text-primary);
+      font-family: var(--font-public-sans);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background-color: rgba(217, 119, 87, 0.24);
+      color: var(--cl-text-primary);
     }
 
     main {
@@ -173,12 +109,11 @@
       max-width: 520px;
     }
 
-    .m3-profile-card {
-      background-color: var(--md-sys-color-surface);
-      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 42%, transparent);
-      border-radius: 28px;
-      padding: clamp(24px, 5vw, 36px);
-      box-shadow: var(--md-sys-elevation-level2);
+    .cl-profile-card {
+      background-color: var(--cl-bg-elevated);
+      border-radius: 20px;
+      padding: clamp(22px, 5vw, 36px);
+      box-shadow: var(--ui-ring-composer);
     }
 
     .card-header {
@@ -186,16 +121,17 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
+    /* 保留头像四角像素画框，避免大圆角裁切 */
     .avatar-frame {
       width: 72px;
       height: 72px;
-      border-radius: 20px;
-      padding: 3px;
-      background-color: var(--md-sys-color-surface-container-highest);
-      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+      padding: 4px;
+      border-radius: 10px;
+      background-color: #1F1E1D;
+      border: 1px solid var(--cl-border-default);
       flex-shrink: 0;
     }
 
@@ -203,92 +139,99 @@
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      border-radius: 17px;
+      object-fit: contain;
+      border-radius: 3px;
     }
 
-    .status-chip {
+    .status-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      height: 32px;
+      height: 30px;
       padding: 0 12px;
-      border-radius: 16px;
-      background-color: var(--md-sys-color-surface-container-high);
-      border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
-      font-family: var(--md-sys-typescale-font-mono);
+      border-radius: 9999px;
+      background-color: var(--cl-bg-subtle);
+      border: 1px solid var(--cl-border-subtle);
+      font-family: var(--font-public-mono);
       font-size: 12px;
       font-weight: 500;
-      color: var(--md-sys-color-on-surface-variant);
+      color: var(--cl-text-secondary);
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .status-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      background-color: var(--status-online);
+      background-color: var(--cl-status-dot);
     }
 
     h1 {
       margin: 0 0 8px;
-      font-size: clamp(1.9rem, 4vw, 2.25rem);
-      font-weight: 600;
-      line-height: 1.2;
+      font-family: var(--font-public-serif);
+      font-size: clamp(1.95rem, 4vw, 2.3rem);
+      font-weight: 500;
+      line-height: 1.15;
       letter-spacing: -0.02em;
-      color: var(--md-sys-color-on-surface);
+      color: var(--cl-text-primary);
     }
 
     .bio {
       margin: 0 0 28px;
-      font-size: 1rem;
-      color: var(--md-sys-color-on-surface-variant);
+      font-family: var(--font-public-serif);
+      font-size: 1.03125rem;
+      line-height: 1.68;
+      color: var(--cl-text-secondary);
     }
 
-    .section-label {
+    .section-kicker {
       margin: 0 0 10px;
-      padding-left: 4px;
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--md-sys-color-primary);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--cl-text-muted);
     }
 
-    .ui-seg-list {
+    .cl-entry-list {
       margin: 0;
       padding: 0;
       list-style: none;
+      background-color: var(--cl-bg-sidebar);
+      border: 1px solid var(--cl-border-default);
+      border-radius: 14px;
+      overflow: hidden;
     }
 
-    .ui-seg-list > li {
-      display: contents;
+    .cl-entry-list > li + li {
+      border-top: 1px solid var(--cl-border-subtle);
     }
 
-    .ui-seg-item {
+    .cl-entry-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       width: 100%;
+      min-height: 62px;
+      padding: 12px 16px;
       border: 0;
+      background: transparent;
+      color: var(--cl-text-primary);
       text-decoration: none;
       text-align: left;
       font: inherit;
+      cursor: pointer;
+      transition: background-color 180ms var(--cl-ease-out);
     }
 
-    .ui-seg-list > li:not(:first-child) > .ui-seg-item {
-      border-top-left-radius: var(--sl-radius-inner);
-      border-top-right-radius: var(--sl-radius-inner);
-    }
-
-    .ui-seg-list > li:not(:last-child) > .ui-seg-item {
-      border-bottom-left-radius: var(--sl-radius-inner);
-      border-bottom-right-radius: var(--sl-radius-inner);
-    }
-
-    .ui-seg-list > li > .ui-seg-item--interactive:active {
-      border-radius: 12px;
+    .cl-entry-item:hover {
+      background-color: var(--cl-row-hover);
     }
 
     :where(a:any-link, button):focus-visible {
-      outline: 3px solid var(--md-sys-color-primary);
-      outline-offset: 2px;
+      outline: 2px solid transparent;
+      box-shadow: 0 0 0 2px var(--cl-bg-elevated), 0 0 0 4px var(--cl-accent);
       position: relative;
       z-index: 1;
     }
@@ -296,80 +239,101 @@
     .entry-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
+      flex: 1 1 auto;
       min-width: 0;
     }
 
-    .entry-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+    .entry-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background-color: var(--cl-bg-elevated);
+      border: 1px solid var(--cl-border-subtle);
+      color: var(--cl-accent);
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
 
-    .entry-badge--primary {
-      background-color: var(--md-sys-color-primary-container);
-      color: var(--md-sys-color-on-primary-container);
+    .entry-icon-box svg {
+      width: 18px;
+      height: 18px;
     }
 
-    .entry-badge--secondary {
-      background-color: var(--md-sys-color-secondary-container);
-      color: var(--md-sys-color-on-secondary-container);
+    .entry-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
     }
 
-    .entry-badge--tertiary {
-      background-color: var(--md-sys-color-tertiary-container);
-      color: var(--md-sys-color-on-tertiary-container);
+    .entry-title {
+      font-size: 14.5px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--cl-text-primary);
     }
 
-    .entry-badge svg {
-      width: 20px;
-      height: 20px;
+    .entry-desc {
+      font-family: var(--font-public-mono);
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--cl-text-muted);
+      overflow-wrap: anywhere;
     }
 
     .entry-trailing {
       flex-shrink: 0;
-      font-family: var(--md-sys-typescale-font-mono);
-      font-size: 12.5px;
+      white-space: nowrap;
+      font-family: var(--font-public-mono);
+      font-size: 12px;
       font-weight: 500;
-      color: var(--md-sys-color-on-surface-variant);
+      color: var(--cl-text-muted);
     }
 
     .entry-pill {
-      padding: 4px 10px;
-      border-radius: 12px;
-      background-color: var(--md-sys-color-surface-container-highest);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--md-sys-color-on-surface-variant);
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      background-color: var(--cl-bg-subtle);
+      border: 1px solid var(--cl-border-subtle);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--cl-text-muted);
     }
 
     footer {
       margin-top: 20px;
-      font-family: var(--md-sys-typescale-font-mono);
+      font-family: var(--font-public-mono);
       font-size: 12px;
-      color: var(--md-sys-color-on-surface-variant);
+      color: var(--cl-text-muted);
       text-align: center;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cl-entry-item {
+        transition: none;
+      }
     }
   </style>
 </head>
 <body>
   <main>
-    <article class="m3-profile-card">
+    <article class="cl-profile-card">
       <div class="card-header">
         <div class="avatar-frame">
           <img
             class="avatar-img"
             src="avatar.png"
             alt="Rimesekai 头像"
-            width="66"
-            height="66"
+            width="64"
+            height="64"
             fetchpriority="high"
           >
         </div>
-        <div class="status-chip">
+        <div class="status-pill">
           <span class="status-dot" aria-hidden="true"></span>
           <span>rim.loc.cc</span>
         </div>
@@ -378,25 +342,24 @@
       <h1>Rimesekai</h1>
       <p class="bio">你好，这里是 Rimesekai 的个人主页。</p>
 
-      <h2 class="section-label">常用入口</h2>
-      <ul class="ui-seg-list" role="list">
+      <h2 class="section-kicker">常用入口</h2>
+      <ul class="cl-entry-list" role="list">
         <li>
           <a
-            class="ui-seg-item ui-seg-item--interactive"
-            data-ripple
+            class="cl-entry-item"
             href="https://github.com/rimesekai"
             target="_blank"
             rel="noopener noreferrer"
           >
             <span class="entry-left">
-              <span class="entry-badge entry-badge--primary" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <span class="entry-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
                 </svg>
               </span>
-              <span class="ui-seg-item__meta">
-                <span class="ui-seg-item__title">GitHub</span>
-                <span class="ui-seg-item__desc">github.com/rimesekai</span>
+              <span class="entry-meta">
+                <span class="entry-title">GitHub</span>
+                <span class="entry-desc">github.com/rimesekai</span>
               </span>
             </span>
             <span class="entry-trailing">@rimesekai ↗</span>
@@ -404,17 +367,17 @@
         </li>
 
         <li>
-          <button type="button" class="ui-seg-item ui-seg-item--interactive" id="blog-soon-btn" data-ripple>
+          <button type="button" class="cl-entry-item" id="blog-soon-btn">
             <span class="entry-left">
-              <span class="entry-badge entry-badge--secondary" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <span class="entry-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
                   <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
                 </svg>
               </span>
-              <span class="ui-seg-item__meta">
-                <span class="ui-seg-item__title">个人笔记 / 博客</span>
-                <span class="ui-seg-item__desc">文章与技术记录</span>
+              <span class="entry-meta">
+                <span class="entry-title">个人笔记 / 博客</span>
+                <span class="entry-desc">文章与技术记录</span>
               </span>
             </span>
             <span class="entry-pill">筹备中</span>
@@ -424,21 +387,20 @@
         <li>
           <button
             type="button"
-            class="ui-seg-item ui-seg-item--interactive"
+            class="cl-entry-item"
             id="copy-email-btn"
-            data-ripple
             data-email="rimesekai@gmail.com"
           >
             <span class="entry-left">
-              <span class="entry-badge entry-badge--tertiary" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <span class="entry-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="2" y="4" width="20" height="16" rx="2"/>
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
                 </svg>
               </span>
-              <span class="ui-seg-item__meta">
-                <span class="ui-seg-item__title">复制联系邮箱</span>
-                <span class="ui-seg-item__desc">rimesekai@gmail.com</span>
+              <span class="entry-meta">
+                <span class="entry-title">复制联系邮箱</span>
+                <span class="entry-desc">rimesekai@gmail.com</span>
               </span>
             </span>
             <span class="entry-trailing">复制</span>
@@ -452,7 +414,6 @@
     &copy; 2026 Rimesekai &middot; rim.loc.cc
   </footer>
 
-  <script src="assets/motion/ripple.js" defer></script>
   <script src="assets/components/snackbar.js" defer></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
